@@ -3,9 +3,13 @@ import { FaUser } from 'react-icons/fa'
 import { HiSun, HiMoon } from 'react-icons/hi'
 import { RiSettings3Fill } from 'react-icons/ri'
 import { ThemeContext } from '../context/ThemeContext'
+import { AuthContext } from '../context/AuthContext'
+import { useNavigate } from 'react-router-dom'
 
 const Navbar = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
+  const { user, logout } = useContext(AuthContext);
+  const navigate = useNavigate();
 
   return (
     <>
@@ -17,7 +21,18 @@ const Navbar = () => {
           <div className="icon" onClick={toggleTheme}>
             {theme === 'dark' ? <HiSun /> : <HiMoon />}
           </div>
-          <div className="icon"><FaUser /></div>
+          {user ? (
+            <div className="flex items-center gap-3 ml-2">
+              <span className="text-sm font-semibold text-gray-800 dark:text-gray-200 hidden md:block">{user.name}</span>
+              <button onClick={logout} className="px-4 py-2 text-sm font-bold text-white bg-red-500/80 hover:bg-red-600 rounded-xl transition-all shadow-md">
+                Logout
+              </button>
+            </div>
+          ) : (
+            <div className="icon" onClick={() => navigate('/auth')} title="Login / Sign Up">
+              <FaUser />
+            </div>
+          )}
           <div className="icon"><RiSettings3Fill /></div>
         </div>
       </div>

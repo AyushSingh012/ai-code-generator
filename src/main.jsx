@@ -5,12 +5,15 @@ import App from './App.jsx'
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { ThemeProvider } from './context/ThemeContext.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <ThemeProvider>
-      <App />
-      <ToastContainer />
-    </ThemeProvider>
+    <AuthProvider>
+      <ThemeProvider>
+        <App />
+        <ToastContainer />
+      </ThemeProvider>
+    </AuthProvider>
   </StrictMode>,
 )
