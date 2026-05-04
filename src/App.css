@@ -9,7 +9,7 @@ body {
   box-sizing: border-box;
   overflow-x: hidden;
   background-color: var(--primary-bg);
-  color: #fff;
+  color: var(--text-main);
 }
 
 html {
@@ -17,9 +17,19 @@ html {
 }
 
 :root {
+  --primary-bg: #f3f4f6;
+  --secondary-bg: #ffffff;
+  --tertiary-bg: #e5e7eb;
+  --text-main: #111827;
+  --border-color: #d1d5db;
+}
+
+html.dark {
   --primary-bg: #09090B;
   --secondary-bg: #141319;
   --tertiary-bg: #17171C;
+  --text-main: #ffffff;
+  --border-color: #1f2937;
 }
 
 .sp-text {
@@ -32,7 +42,7 @@ html {
 .icon{
   padding: 15px;
   font-size: 20px;
-  border: 1px solid #1f2937;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   background-color: var(--secondary-bg);
   cursor: pointer;
