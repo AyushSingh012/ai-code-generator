@@ -42,17 +42,18 @@ const Home = () => {
     return match ? match[1].trim() : response.trim();
   }
 
-  // ⚠️ API Key (you said you want it inside the file)
-  const ai = new GoogleGenAI({
-    apiKey: import.meta.env.VITE_GOOGLE_API_KEY
-  });
-
   // ✅ Generate code
   async function getResponse() {
     if (!prompt.trim()) return toast.error("Please describe your component first");
 
+    const apiKey = localStorage.getItem('gemini_api_key') || import.meta.env.VITE_GOOGLE_API_KEY;
+    if (!apiKey || apiKey === 'test_api_key_placeholder') {
+      return toast.error("Please add your Gemini API Key in the Settings (gear icon) to generate components.", { autoClose: 5000 });
+    }
+
     try {
       setLoading(true);
+      const ai = new GoogleGenAI({ apiKey });
       const response = await ai.models.generateContent({
         model: "gemini-2.5-flash",
         contents: `

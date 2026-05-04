@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import React, { useContext, useState } from 'react'
 import { FaUser } from 'react-icons/fa'
 import { HiSun, HiMoon } from 'react-icons/hi'
 import { RiSettings3Fill } from 'react-icons/ri'
@@ -6,7 +6,10 @@ import { ThemeContext } from '../context/ThemeContext'
 import { AuthContext } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
 
+import SettingsModal from './SettingsModal'
+
 const Navbar = () => {
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { theme, toggleTheme } = useContext(ThemeContext);
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
@@ -33,9 +36,12 @@ const Navbar = () => {
               <FaUser />
             </div>
           )}
-          <div className="icon"><RiSettings3Fill /></div>
+          <div className="icon cursor-pointer" onClick={() => setIsSettingsOpen(true)} title="Settings">
+            <RiSettings3Fill />
+          </div>
         </div>
       </div>
+      <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
     </>
   )
 }
